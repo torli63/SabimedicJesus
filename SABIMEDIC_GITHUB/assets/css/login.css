@@ -1,0 +1,149 @@
+/* ===================================================================
+   Login — Clínica SABIMEDIC JESUS
+   Diseño médico profesional. Fondo animado confinado a un lateral.
+   =================================================================== */
+:root{
+  --navy:#133a6b;        /* azul médico del logo */
+  --navy-dark:#0d2749;
+  --cyan:#2f9ede;        /* celeste del logo */
+  --teal:#0f8f86;
+  --mint:#e7f4f2;
+  --sky:#eaf4fb;
+  --ink:#17324a;
+  --muted:#6b8497;
+  --line:#d9e6ef;
+  --white:#ffffff;
+  --danger:#b3261e;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;font:15px/1.55 "Segoe UI",Arial,sans-serif;color:var(--ink);
+  background:linear-gradient(135deg,#eef6fb 0%,#e3f1f4 48%,#eaf3f9 100%);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+
+/* franja institucional */
+.system-strip{
+  background:var(--navy-dark);color:#a9d6ef;text-align:center;padding:6px 12px;
+  font-size:9px;letter-spacing:2.1px;text-transform:uppercase;font-weight:800;
+  border-bottom:1px solid #ffffff14;position:relative;z-index:5;
+}
+
+/* ---------- Escenario ---------- */
+.login-scene{position:relative;min-height:calc(100vh - 27px);display:grid;place-items:center;padding:34px 20px;overflow:hidden}
+
+/* foto del consultorio lavada y difuminada */
+.clinic-photo{
+  position:absolute;inset:0;z-index:0;
+  background:url('../img/consultorio.jpg') center 42%/cover no-repeat;
+  opacity:.10;filter:saturate(.55) blur(2px);
+}
+.clinic-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,#f4f9fbe8 0%,#e7f3f6d9 45%,#dceef4cc 100%)}
+
+/* ZONA ANIMADA: toda la pantalla, detras del contenido */
+.med-zone{
+  position:fixed;inset:0;width:100%;height:100%;
+  z-index:1;overflow:hidden;pointer-events:none;
+}
+
+.med{
+  position:absolute;display:grid;place-items:center;border-radius:16px;
+  box-shadow:0 12px 26px #1b4a6b22,inset 0 0 0 1px #ffffffaa;
+  opacity:.55;will-change:transform;animation:float linear infinite alternate;
+}
+.med svg{width:100%;height:100%}
+.med.bottle{background:linear-gradient(180deg,#ffffffcc,#e6f4fbcc);border:2px solid #9fd0ea;width:54px;height:86px;border-radius:12px 12px 16px 16px;animation-duration:13s;top:12%;left:9%}
+.med.bottle:before{content:"";position:absolute;top:-13px;width:26px;height:14px;background:#bfe3f5;border-radius:5px 5px 0 0;border:2px solid #8fc6e6}
+.med.bottle.vial{width:44px;height:70px;top:68%;left:78%;animation-duration:17s;animation-delay:-4s}
+.med.capsule{width:74px;height:32px;border-radius:40px;background:linear-gradient(90deg,var(--cyan) 50%,#ffffff 50%);border:2px solid #7fc4e8;animation-duration:11s;top:24%;left:82%;opacity:.5}
+.med.capsule.two{width:62px;background:linear-gradient(90deg,var(--navy) 50%,#dfeef8 50%);top:80%;left:18%;animation-duration:15s;animation-delay:-6s}
+.med.kit{width:92px;height:72px;background:#ffffffd9;border:2px solid #f0b8b4;border-radius:12px;top:55%;left:6%;animation-duration:19s;animation-delay:-2s}
+.med.kit:after{content:"+";position:absolute;color:#d9534f;font:700 36px/1 "Segoe UI";opacity:.8}
+.med.cross{width:60px;height:60px;background:#dff0f2;border:0;box-shadow:none;border-radius:50%;top:10%;left:52%;animation-duration:16s;animation-delay:-8s;opacity:.4}
+.med.cross:after{content:"+";color:var(--teal);font:700 34px/1 "Segoe UI"}
+
+@keyframes float{
+  0%{transform:translate3d(0,0,0) rotate(-4deg)}
+  50%{transform:translate3d(-12px,-26px,0) rotate(5deg)}
+  100%{transform:translate3d(6px,-52px,0) rotate(-2deg)}
+}
+
+/* ---------- Tarjeta ---------- */
+.login-card{
+  position:relative;z-index:10;width:min(420px,100%);
+  background:#ffffffec;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid #ffffff;border-radius:18px;padding:34px 34px 26px;
+  box-shadow:0 22px 60px #16395c22,0 2px 8px #16395c12;
+  animation:rise .55s cubic-bezier(.2,.7,.3,1) both;
+}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+
+.brand{text-align:center;margin-bottom:22px}
+.brand img{width:96px;height:96px;object-fit:contain;display:block;margin:0 auto 8px;filter:drop-shadow(0 6px 12px #16395c22)}
+.brand h1{font:700 20px/1.2 Georgia,serif;color:var(--navy);letter-spacing:1.5px;margin:0;text-transform:uppercase}
+.brand h1 small{display:block;font:700 11px/1.3 "Segoe UI";letter-spacing:3px;color:var(--cyan);margin-top:5px}
+.brand .tag{margin:12px 0 0;color:var(--muted);font-size:12.5px;font-style:italic}
+
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent);margin:18px 0}
+
+/* campos */
+.field{margin-bottom:16px}
+.field label{display:block;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--navy);margin-bottom:7px}
+.input-wrap{position:relative;display:flex;align-items:center}
+.input-wrap .ico{
+  position:absolute;left:13px;display:grid;place-items:center;width:18px;height:18px;
+  color:var(--cyan);font-size:16px;pointer-events:none;
+}
+.input-wrap input{
+  width:100%;height:46px;padding:0 44px 0 42px;border:1.5px solid var(--line);
+  border-radius:10px;background:#f8fbfd;font:inherit;font-size:14px;color:var(--ink);
+  transition:border-color .18s,box-shadow .18s,background .18s;
+}
+.input-wrap input::placeholder{color:#9db0bd}
+.input-wrap input:focus{
+  outline:0;border-color:var(--cyan);background:#fff;
+  box-shadow:0 0 0 4px #2f9ede1c;
+}
+.toggle-pass{
+  position:absolute;right:8px;border:0;background:transparent;color:var(--muted);
+  font-size:11px;font-weight:700;cursor:pointer;padding:7px 9px;border-radius:7px;transition:.15s;
+}
+.toggle-pass:hover{color:var(--navy);background:var(--sky)}
+
+/* botón */
+.submit{
+  width:100%;height:48px;border:0;border-radius:10px;cursor:pointer;
+  background:linear-gradient(135deg,var(--navy),#1d5b9e);color:#fff;
+  font:700 14px/1 "Segoe UI";letter-spacing:.6px;
+  box-shadow:0 10px 24px #133a6b3d;transition:transform .15s,box-shadow .15s,filter .15s;
+}
+.submit:hover{transform:translateY(-2px);box-shadow:0 14px 30px #133a6b4d;filter:brightness(1.06)}
+.submit:active{transform:translateY(0)}
+
+/* error elegante */
+.alert{
+  display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:10px;
+  background:#fdeceb;color:var(--danger);border-left:4px solid var(--danger);
+  font-size:13px;margin-bottom:16px;animation:shake .35s;
+}
+.alert:before{content:"!";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--danger);color:#fff;font-weight:800;flex:0 0 auto}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* nota y frase */
+.secure-note{display:flex;align-items:center;gap:9px;margin-top:18px;font-size:11.5px;color:var(--muted)}
+.secure-icon{color:var(--teal);font-size:16px}
+.health-phrase{text-align:center;margin:16px 0 0;font-size:12px;color:var(--teal);font-style:italic}
+.login-foot{text-align:center;margin-top:14px;font-size:11px;color:#90a4b2}
+
+/* ---------- Responsivo ---------- */
+@media(max-width:900px){.med-zone{opacity:.35;width:50vw}}
+@media(max-width:680px){
+  .med-zone{display:none}           /* se ocultan en móvil */
+  .clinic-photo{opacity:.06}
+  .login-scene{padding:18px 14px}
+  .login-card{padding:26px 22px 20px;border-radius:14px}
+  .brand img{width:76px;height:76px}
+  .system-strip{font-size:7px;letter-spacing:1px}
+}
+@media(prefers-reduced-motion:reduce){.med{animation:none}.login-card{animation:none}}

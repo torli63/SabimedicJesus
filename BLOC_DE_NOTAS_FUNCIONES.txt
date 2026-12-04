@@ -1,0 +1,255 @@
+BLOC DE NOTAS - SISTEMA SABIMEDIC JESUS
+Sistema de control de entrada, salida y existencias de insumos quirurgicos
+Clinica SABIMEDIC JESUS - Oruro, Bolivia
+=====================================================================
+
+ESTE DOCUMENTO
+Aqui anoto todo lo que hace el sistema, sector por sector, para no olvidarlo
+y para explicarlo a quien lo vaya a usar. Lo escribi yo y lo voy actualizando.
+
+
+---------------------------------------------------------------------
+1. COMO ENTRO AL SISTEMA
+---------------------------------------------------------------------
+- Abro el navegador y entro a la direccion del sistema (por ejemplo
+  http://127.0.0.1:8090/sistema.php en mi equipo).
+- Escribo mi usuario y mi contrasena y pulso "Iniciar sesion".
+- Si me equivoco 5 veces seguidas, el sistema espera 10 minutos antes de
+  dejarme intentar otra vez.
+- Si no uso el sistema durante 15 minutos, la sesion se cierra sola por
+  seguridad. Para cerrarla yo mismo, pulso "Cerrar sesion" arriba a la derecha.
+- En la cabecera veo mi nombre, mi rol, la hora de ingreso y el tiempo que
+  llevo conectado.
+
+ROLES (que puede hacer cada usuario)
+- Administrador: puede hacer todo.
+- Almacen: registra recepciones, salidas, consumos y ajustes; ve historial,
+  existencias, alertas y reportes. No puede tocar los catalogos ni ver usuarios.
+- Consulta: solo mira. Puede ver el panel, existencias, alertas, historial,
+  reporte de consumo, productos y reportes en PDF. No puede registrar nada.
+- Cada usuario ve solamente las sedes que le asigne el administrador.
+
+La barra azul de abajo muestra la fecha y la hora, y tiene dos accesos
+rapidos: "Alertas" y "Existencias".
+
+
+---------------------------------------------------------------------
+2. PANEL PRINCIPAL (la primera pantalla al entrar)
+---------------------------------------------------------------------
+- Cuatro cuadros con numeros: sedes activas, productos activos, recepciones
+  registradas y alertas abiertas.
+- Un texto corto que explica el flujo de trabajo del sistema.
+- Cuatro tarjetas para entrar rapido a Operaciones, Consumo y ajustes,
+  Existencias por sede y Alertas.
+
+
+---------------------------------------------------------------------
+3. FARMACIA E INSUMOS
+---------------------------------------------------------------------
+
+3.1 OPERACIONES E INVENTARIO
+Es donde registro lo que entra y lo que sale del almacen.
+
+- Recepcion fisica de insumos:
+  Elijo la sede y, si quiero, el proveedor. Luego agrego una fila por cada
+  producto: escribo la cantidad que llega y, si lo sé, el costo unitario.
+  Si necesito mas productos, pulso "+ Anadir otro producto". Si me equivoco
+  en una fila, la quito con "Quitar fila". Puedo escribir observaciones y
+  pulso "Confirmar recepcion". El stock de cada producto se suma y el
+  sistema guarda un numero de entrada (ENT-...).
+
+- Salida de insumos:
+  Elijo sede, producto, cantidad y el motivo o referencia. Al confirmar, el
+  stock baja. El sistema no deja que el stock quede en negativo: si no hay
+  suficiente, muestra el mensaje "Existencias insuficientes".
+
+- Consumo (registro simple):
+  Sede, producto, cantidad utilizada y observaciones. Descuenta del stock.
+  Para el consumo con datos de cirugia completos uso la pantalla de
+  "Consumo y ajustes".
+
+- Desde esta pantalla tengo enlaces a Historial, Existencias y Alertas.
+
+3.2 CONSUMO Y AJUSTES
+Aqui registro las cirugias y los ajustes de inventario.
+
+- Ajuste por conteo fisico:
+  Cuando cuento un producto en la bodega y el numero no coincide con el
+  sistema, creo un ajuste: elijo sede, producto, la cantidad fisica que conte
+  y escribo el motivo y la evidencia. El ajuste queda PENDIENTE y todavia NO
+  cambia el stock.
+  Un administrador lo revisa y pulsa "Aprobar y aplicar"; recien ahi el stock
+  se corrige. Nadie puede aprobar un ajuste que el mismo creo.
+  La lista de ajustes pendientes muestra el numero, la sede, el producto y
+  las cantidades del sistema y la fisica.
+
+- Consumo quirurgico:
+  Elijo la sede y el quirofano (la lista solo muestra los quirofanos de esa
+  sede), el producto y la cantidad utilizada. Tambien escribo el codigo de la
+  cirugia, la fecha y hora, el responsable clinico y las observaciones.
+  Al confirmar, el stock baja y queda registrado el consumo (CON-...).
+  El sistema no acepta un quirofano que pertenezca a otra sede.
+
+- Desde aqui tengo enlaces al Reporte de consumo, a Operaciones y a Historial.
+
+3.3 HISTORIAL DE ENTRADAS
+Lista todas las recepciones registradas.
+
+- Filtros: sede, fecha desde y fecha hasta, y "Aplicar filtros".
+- Botones rapidos: Todas, Confirmadas y Entradas.
+- Buscador: escribo un numero, una sede o un producto y la tabla se filtra.
+- Cada fila tiene una flecha: si la toco, se despliega y muestra los productos
+  de esa recepcion con su cantidad.
+- Puedo ordenar la tabla tocando el titulo de una columna.
+- Botones: "Imprimir" y "Descargar PDF" (el PDF respeta los filtros que tenga puestos).
+
+3.4 REPORTE DE CONSUMO
+Muestra las cirugias registradas y cuanto se uso de cada insumo.
+
+- Cuatro cuadros: cirugias registradas, unidades consumidas, insumos distintos
+  y quirofanos que han tenido consumo.
+- Una barra por cada insumo que muestra cuanto se consumio, la mas larga es
+  la mas usada.
+- Filtros por sede y fechas, buscador y una tabla con cada cirugia. Si toco
+  una fila, veo el detalle de los insumos usados y quien registro la cirugia.
+- Botones: "Imprimir" y "Descargar PDF".
+
+
+---------------------------------------------------------------------
+4. CATALOGOS CLINICOS
+---------------------------------------------------------------------
+Estas pantallas sirven para cargar la informacion base del sistema. Solo el
+administrador puede crear, modificar o eliminar registros. Las siete pantallas
+funcionan igual:
+
+- "Nuevo registro": lleno el formulario y pulso "Guardar".
+- "Registros": la tabla con todo lo que ya esta cargado.
+  - Buscador arriba a la derecha para encontrar un registro rapido.
+  - Puedo ordenar tocando el titulo de la columna.
+  - Para modificar, toco la fila: se abre el formulario con los datos. Pulso
+    "Guardar cambios" o "Cancelar".
+  - Para eliminar varios, marco las casillas y pulso "Eliminar seleccionados".
+    Para uno solo, uso el boton "Eliminar" de su fila. El sistema pide
+    confirmacion.
+  - No se elimina lo que tiene datos relacionados (por ejemplo, una sede con
+    recepciones o un producto con movimientos). En ese caso el sistema
+    lo conserva y me avisa.
+
+4.1 SEDES
+Las sedes donde se guardan y usan los insumos. Campos: nombre, direccion,
+telefono y estado (Activa o Inactiva).
+
+4.2 QUIROFANOS
+Cada quirofano pertenece a una sede. Campos: sede, nombre y estado
+(Disponible, En cirugia, Mantenimiento o Inactivo).
+
+4.3 CATEGORIAS
+Para agrupar los insumos (por ejemplo: material de curacion, suturas,
+guantes). Tiene nombre, descripcion y estado.
+
+4.4 PRODUCTOS
+El catalogo de insumos. Campos principales: categoria, codigo de barras,
+codigo interno (no puede repetirse), nombre comercial, descripcion tecnica,
+unidad de medida, stock minimo predeterminado y estado.
+Almacen y Consulta pueden ver esta lista, pero no modificarla.
+
+4.5 PROVEEDORES
+A quien le compro. Campos: nombre, NIT o identificacion fiscal (no puede
+repetirse), persona de contacto, telefono, correo, direccion y estado.
+
+4.6 USUARIOS
+Las cuentas que entran al sistema. Campos: CI o cedula, nombre, apellido,
+correo (es el nombre con el que se entra), estado y contrasena.
+- Al crear un usuario pongo una contrasena inicial de al menos 10 caracteres.
+- Al modificar, puedo cambiar la contrasena escribiendo una nueva. Si lo dejo
+  vacio, la contrasena no cambia.
+- No puedo eliminar mi propia cuenta mientras la estoy usando.
+
+4.7 ROLES Y PERMISOS
+Los perfiles de acceso: Administrador, Almacen y Consulta, con su estado.
+
+4.8 ASIGNACION DE ROLES
+Indico que rol tiene cada usuario. Un usuario puede tener uno o mas roles.
+
+4.9 ASIGNACION DE SEDES
+Indico a que sedes puede entrar cada usuario, y marco cual es su sede
+principal. Esto es lo que limita lo que ve y lo que puede registrar. Un
+almacenero solo ve y opera en las sedes que le asigno aqui.
+
+4.10 PERMISOS POR ROL
+Relaciona cada rol con los permisos del sistema.
+
+
+---------------------------------------------------------------------
+5. REPORTES E INDICADORES
+---------------------------------------------------------------------
+
+5.1 EXISTENCIAS POR SEDE
+Tabla con cada producto en cada sede: existencia actual, stock minimo y un
+estado (Normal o Stock bajo). Tiene ordenamiento y busqueda. Los usuarios solo
+ven sus sedes asignadas.
+
+5.2 ALERTAS DE STOCK
+Dos partes:
+- Stock critico y bajo: los productos que estan en o por debajo de su minimo,
+  con su nivel (Critico/agotado o Bajo).
+- Historial de alertas: cada alerta que el sistema genero, con su fecha, sede,
+  producto, tipo, estado y mensaje.
+Las alertas se generan solas cuando abro esta pantalla. Una alerta se marca
+como resuelta cuando el producto vuelve a tener stock suficiente.
+
+5.3 REPORTES EN PDF
+Aqui descargo los reportes para imprimir o archivar. Elijo la sede (o todas) y,
+para los reportes que lo necesitan, las fechas desde y hasta. Luego pulso
+"Descargar PDF" en el reporte que quiero:
+- Existencias por sede.
+- Alertas de stock.
+- Historial de entradas (recepciones con su detalle).
+- Reporte de consumo quirurgico (cirugias y consumo total por insumo).
+Cada PDF lleva el nombre de la clinica, la fecha y hora en que se genero, quien
+lo genero, un resumen de totales y una tabla. Las paginas van numeradas.
+Solo aparecen las sedes que tiene asignadas el usuario.
+
+5.4 SESIONES Y ACCESOS (solo administrador)
+- "Conectados ahora": quien esta conectado en este momento, desde cuando y
+  cuanto tiempo lleva.
+- "Historial de ingresos": cada ingreso con su hora de salida y su duracion.
+
+
+---------------------------------------------------------------------
+6. OTRAS COSAS QUE HACE EL SISTEMA
+---------------------------------------------------------------------
+- Guarda un registro (auditoria) de cada recepcion, salida, consumo, ajuste y
+  de cada inicio de sesion, con quien lo hizo y desde que equipo.
+- Impide cargar un registro que ya existe (codigos, correos, NIT repetidos).
+- Pide confirmacion antes de eliminar.
+- Se ve bien en computador y en celular. En celular el menu se abre con el
+  boton de tres rayas.
+- Con el boton "Imprimir" de cada reporte se imprime solo la tabla, sin el menu.
+
+
+---------------------------------------------------------------------
+7. COSAS QUE TENGO QUE RECORDAR
+---------------------------------------------------------------------
+- Antes de cualquier cambio grande, hago un respaldo de la carpeta y de la base.
+- Los datos de ejemplo (archivo datos_ejemplo.sql) son ficticios: solo los
+  cargo en una copia de prueba, no en la base real.
+- Para que el sistema funcione en PHP necesito las extensiones pdo_mysql y
+  mbstring activas.
+- Si un usuario no ve datos, lo primero que reviso es si tiene sedes asignadas
+  en "Asignacion de sedes".
+- El instalador (instalar.php) solo funciona cuando todavia no hay usuarios.
+- La pantalla de acceso no se toca: es la parte mas sensible del sistema.
+
+
+---------------------------------------------------------------------
+8. CAMBIOS DE ESTA VERSION (V7)
+---------------------------------------------------------------------
+- Los iconos son graficos incluidos en el sistema, ya no simbolos de texto
+  que a veces aparecian como cuadros vacios.
+- Los reportes se descargan en PDF (antes salian en Excel/CSV).
+- Se agregaron las pantallas de asignacion de roles, sedes y permisos al menu.
+- Los catalogos muestran nombres (categoria, sede, rol) en lugar de numeros.
+- Se corrigio el filtro de sede en el historial y en el reporte de consumo.
+- Se agrego el archivo datos_ejemplo.sql para probar el sistema.
+=====================================================================

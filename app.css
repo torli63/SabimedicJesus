@@ -1,0 +1,327 @@
+/* SABIMEDIC JESUS · Sistema de control de insumos · Hoja de estilos del sistema (v6)
+   Diseño sobrio para servicios clínicos: fondo claro, contraste alto, azul/verde médico,
+   tipografía legible y estados (ok / alerta / crítico) siempre con texto, no solo color. */
+
+:root{
+  --brand:#0b6b78;          /* verde-azulado clínico */
+  --brand-2:#0a5a66;
+  --brand-soft:#e5f3f5;
+  --navy:#0e3553;           /* barra lateral y encabezados */
+  --navy-2:#154a73;
+  --ink:#1c2e3b;
+  --muted:#5b7080;
+  --line:#d8e3ea;
+  --line-strong:#c3d2dc;
+  --bg:#f3f7fa;
+  --surface:#ffffff;
+  --ok:#136c43;      --ok-soft:#e4f4ec;
+  --warn:#8a5a0b;    --warn-soft:#fdf2de;
+  --danger:#a8261d;  --danger-soft:#fbe9e7;
+  --focus:#2a86d6;
+  --radius:10px;
+  --shadow:0 1px 2px rgba(14,53,83,.05),0 3px 12px rgba(14,53,83,.06);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:14px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:inherit;color:var(--navy);margin:0;letter-spacing:-.01em}
+h1{font-size:24px;font-weight:700}
+h2{font-size:20px;font-weight:650;margin:4px 0 14px}
+h3{font-size:15px;font-weight:650;margin:0 0 12px}
+p{margin:0 0 10px}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+small{font-size:11.5px}
+.muted{color:var(--muted)}
+.small-note{font-size:12px}
+.skip-link{position:absolute;left:-9999px;top:8px;background:var(--navy);color:#fff;padding:8px 12px;border-radius:6px;z-index:200}
+.skip-link:focus{left:12px}
+
+/* Foco visible para teclado (accesibilidad) */
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* ---------- Franja superior y cabecera ---------- */
+.system-strip{background:#082b44;color:#9fd9d4;text-align:center;padding:5px 12px;font-size:10px;letter-spacing:1.6px;text-transform:uppercase;font-weight:600}
+.top{position:sticky;top:0;z-index:30;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 24px;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(14,53,83,.03)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--navy);font-size:15px;min-width:0}
+.brand-icon{width:38px;height:38px;flex:0 0 38px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(140deg,var(--brand),#12a1a4);color:#fff;font-size:20px;box-shadow:0 2px 6px rgba(11,107,120,.25)}
+.brand small{display:block;font-size:9.5px;font-weight:600;letter-spacing:.9px;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.top-user{display:flex;align-items:center;gap:12px;min-width:0}
+.avatar{width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:700}
+.who{display:flex;flex-direction:column;gap:2px;font-weight:650;color:var(--navy);font-size:13px;line-height:1.25;min-width:0}
+.who .role{display:inline-block;width:max-content;font-size:9.5px;letter-spacing:1px;font-weight:700;color:var(--brand);background:var(--brand-soft);padding:1px 7px;border-radius:4px}
+.who .sesion{font-size:11px;color:var(--muted);font-weight:400;white-space:nowrap}
+.who .sesion:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#2e9d6b;margin-right:6px;vertical-align:1px}
+.logout{color:var(--navy);border:1px solid var(--line-strong);border-radius:8px;padding:7px 12px;font-size:12.5px;font-weight:600;white-space:nowrap;background:#fff}
+.logout:hover{background:var(--bg);text-decoration:none;color:var(--danger);border-color:#e5b9b4}
+
+/* Barra de estado clínica */
+.clinical-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;padding:7px 24px;background:linear-gradient(90deg,var(--brand-2),var(--brand));color:#e4f4f6;font-size:12px}
+.clinical-bar b{color:#fff;font-weight:700}
+.clinical-bar .bar-right{display:flex;gap:16px;align-items:center}
+.clinical-bar a{color:#e4f4f6;font-weight:600}
+.clinical-bar a:hover{color:#fff}
+.clinical-bar .pulse{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7ef0c4;margin-right:8px;box-shadow:0 0 0 3px rgba(126,240,196,.25);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(126,240,196,0)}}
+
+/* ---------- Estructura ---------- */
+.layout{display:flex;min-height:calc(100vh - 110px)}
+nav.sidebar{width:252px;flex:0 0 252px;background:linear-gradient(180deg,var(--navy),#0b2b44);padding:18px 12px 28px;color:#c6d9e3;overflow-y:auto;position:sticky;top:110px;height:calc(100vh - 110px)}
+.nav-label{font-size:10px;font-weight:700;letter-spacing:1.5px;color:#7fa5ba;padding:0 12px;margin:18px 0 6px;text-transform:uppercase}
+.nav-label:first-child{margin-top:4px}
+.nav-separator{height:1px;background:rgba(255,255,255,.16);margin:16px 10px 10px}
+.nav-separator:first-child{margin-top:4px}
+nav.sidebar a{display:flex;align-items:center;gap:11px;padding:8px 10px;margin:2px 0;color:#d3e4ec;border-radius:8px;font-size:13.5px;line-height:1.3;transition:background .15s,color .15s;text-decoration:none}
+nav.sidebar a .ico{width:28px;height:28px;flex:0 0 28px;display:grid;place-items:center;border-radius:7px;background:rgba(255,255,255,.07);color:#9fd9d4;font-size:14px;line-height:1}
+nav.sidebar a:hover{background:rgba(255,255,255,.1);color:#fff}
+nav.sidebar a.active{background:rgba(255,255,255,.14);color:#fff;font-weight:650;box-shadow:inset 3px 0 #5fd3c6}
+nav.sidebar a.active .ico{background:rgba(95,211,198,.22);color:#b4f2e8}
+main{flex:1;min-width:0;max-width:1480px;width:100%;margin:0 auto;padding:22px 28px 56px}
+.breadcrumb{font-size:12px;color:var(--muted);margin-bottom:10px}
+.breadcrumb a{color:var(--muted)}
+.breadcrumb b{color:var(--navy);font-weight:600}
+
+/* Mensajes de estado */
+main > .msg,.ok,.bad,.err{display:block;padding:11px 14px;border-radius:var(--radius);margin:0 0 16px;font-size:13.5px;line-height:1.5;border:1px solid transparent}
+main > .msg,.ok{background:var(--ok-soft);color:var(--ok);border-color:#bfe3cf}
+.bad,.err{background:var(--danger-soft);color:var(--danger);border-color:#f0c5c0}
+
+/* ---------- Tarjetas y paneles ---------- */
+main > section,.card,.panel,.dashboard-guide,.module-guide{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+main > section{padding:18px 20px;margin-bottom:18px}
+main > section > h3:first-child{margin-bottom:12px}
+.card{padding:18px 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-bottom:18px}
+.card h2{font-size:17px;margin:0 0 8px}
+.panel{margin-bottom:18px;overflow:hidden}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:#fbfdfe;flex-wrap:wrap}
+.panel-head h3{margin:0}
+.panel-body{padding:18px}
+.panel-tools{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.panel-tools h3{margin-bottom:4px}
+.panel-tools p{margin:0}
+
+/* Indicadores del panel principal */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:18px}
+.grid > section{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--brand);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+.grid > section > div:first-child{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:700}
+.grid .num{font-size:30px;font-weight:700;color:var(--navy);margin-top:6px;line-height:1.1;font-variant-numeric:tabular-nums}
+
+/* Tarjetas de acceso rápido */
+.dashboard-guide{margin:4px 0 18px;padding:20px}
+.dashboard-guide h3{margin:0 0 14px}
+.guide-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.guide-cards article{min-width:0;padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.guide-cards article:hover{border-color:var(--line-strong);box-shadow:0 6px 18px rgba(14,53,83,.08)}
+.guide-cards article b{display:block;color:var(--navy);margin:10px 0 4px;font-size:14.5px}
+.guide-cards article p{color:var(--muted);margin:0 0 8px;line-height:1.5}
+.guide-cards article small{color:var(--brand);font-weight:600}
+.guide-symbol{width:38px;height:38px;display:inline-grid;place-items:center;border-radius:10px;background:var(--brand-soft);color:var(--brand);font-size:18px}
+
+/* Guía de cada módulo */
+.module-guide{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;margin-bottom:18px;background:#fbfdfe}
+.guide-icon{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:10px;background:var(--brand-soft);color:var(--brand);font-size:18px}
+.module-guide h3{margin:0 0 4px}
+.module-guide p{margin:0;color:var(--muted)}
+.guide-example{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:12.5px}
+.guide-example b{color:var(--brand)}
+.guide-example span{color:var(--ink)}
+
+/* ---------- Botones ---------- */
+button[hidden]{display:none!important}
+.btn,button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:8px 15px;border-radius:8px;border:1px solid var(--brand);background:var(--brand);color:#fff;font:inherit;font-size:13.5px;font-weight:600;line-height:1.2;cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s,transform .05s;text-decoration:none;white-space:nowrap}
+button:hover,.btn:hover{background:var(--brand-2);border-color:var(--brand-2);text-decoration:none}
+button:active,.btn:active{transform:translateY(1px)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.btn{background:#fff;color:var(--navy);border-color:var(--line-strong)}
+.btn:hover{background:var(--bg);border-color:var(--brand);color:var(--brand-2)}
+.btn-primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn-primary:hover{background:var(--navy-2);border-color:var(--navy-2);color:#fff}
+.btn-add{background:#fff;color:var(--brand);border:1px dashed var(--brand);margin-bottom:12px}
+.btn-add:hover{background:var(--brand-soft);color:var(--brand-2)}
+.btn-danger,button.btn-danger{background:#fff;color:var(--danger);border:1px solid #e3aaa4}
+.btn-danger:hover,button.btn-danger:hover{background:var(--danger);border-color:var(--danger);color:#fff}
+.btn-sm{min-height:30px;padding:5px 10px;font-size:12px}
+button.btn-danger.btn-sm{background:#fff}
+.edit-link{font-weight:600;margin-right:10px}
+.logout,.btn,button{font-family:inherit}
+
+/* ---------- Formularios ---------- */
+label{display:block;font-size:12.5px;font-weight:600;color:#33526a;margin:0 0 12px;letter-spacing:0}
+input,select,textarea{display:block;width:100%;max-width:100%;min-height:40px;margin-top:5px;padding:9px 11px;border:1px solid var(--line-strong);border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:14px}
+input:focus,select:focus,textarea:focus{border-color:var(--focus);box-shadow:0 0 0 3px rgba(42,134,214,.16);outline:0}
+input[readonly],input:disabled,select:disabled{background:#f4f7f9}
+textarea{min-height:76px;resize:vertical}
+input[type=checkbox],input[type=radio]{display:inline-block;width:auto;min-height:0;margin:0 6px 0 0;accent-color:var(--brand);vertical-align:middle}
+label.check-inline{display:inline-flex;align-items:center;margin:0;font-weight:600;font-size:13px;color:var(--navy);text-transform:none}
+label.chk,label:has(> input[type=checkbox]){display:flex;align-items:center;gap:6px}
+input[type=search]{max-width:340px;background:#fbfdfe}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 18px;align-items:start;margin-bottom:6px}
+.form-grid label{margin-bottom:10px}
+.form-grid textarea{min-height:64px}
+.form-grid input[type=checkbox]{margin-top:0}
+.cantidad-ingreso{display:flex;gap:8px;align-items:center}
+.cantidad-ingreso input{flex:1;min-width:0;margin-top:0}
+.aviso-cantidad{display:block;margin-top:6px;font-size:12px;font-weight:600;color:#b3261e;line-height:1.4}
+.aviso-cantidad[hidden]{display:none}
+input.excedido{border-color:#b3261e;background:#fff5f4}
+.filter-bar{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin:0 0 16px;padding:14px 16px;background:#fbfdfe;border:1px solid var(--line);border-radius:10px}
+.filter-bar .f{min-width:170px;flex:1}
+.filter-bar label{margin:0;font-size:12px}
+.filter-bar .f select,.filter-bar .f input{margin-top:5px}
+.filter-bar button{margin-top:0}
+.bulk-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.receipt-row{border:1px solid var(--line);border-radius:10px;padding:14px 14px 4px;margin:12px 0;background:#fbfdfe}
+.receipt-row .remove-row{margin:0 0 10px}
+
+/* Ajustes pendientes */
+.pending-list{margin:0 0 16px;padding:14px 16px;border:1px solid #f0d9a8;border-radius:10px;background:var(--warn-soft)}
+.pending-list h3{color:var(--warn);margin-bottom:8px}
+.pending-item{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0;border-top:1px solid #efd9ad}
+.pending-item form{margin:0}
+.pending-item:first-of-type{border-top:0}
+
+/* ---------- Tablas ---------- */
+.table-wrap{width:100%;max-width:100%;overflow:auto;border:1px solid var(--line);border-radius:10px;background:#fff;max-height:620px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+th,td{padding:10px 12px;text-align:left;vertical-align:middle;border-bottom:1px solid #e8eff3}
+thead th{position:sticky;top:0;z-index:2;background:#f2f7fa;color:#3b5a70;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;white-space:nowrap;border-bottom:1px solid var(--line-strong)}
+th.sortable{cursor:pointer;user-select:none}
+th.sortable:hover{color:var(--brand)}
+th.sortable:after{content:" \2195";color:#a7b8c3}
+th.sorted-asc:after{content:" \2191";color:var(--brand)}
+th.sorted-desc:after{content:" \2193";color:var(--brand)}
+tbody tr:nth-child(even){background:#fbfdfe}
+tbody tr:hover td{background:#eef7f8}
+tbody tr:last-child td{border-bottom:0}
+tbody tr.editable-row{cursor:pointer}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.mono,th.mono{font-family:Consolas,"Courier New",monospace;font-size:12px}
+table td input[type=checkbox]{margin:0}
+td .edit-link{white-space:nowrap}
+.empty{padding:26px;text-align:center;color:var(--muted)}
+
+/* Pastillas de estado (siempre con texto) */
+.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:650;background:var(--brand-soft);color:var(--brand);white-space:nowrap}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}
+.chip.warn{background:var(--warn-soft);color:var(--warn)}
+.chip.bad{background:var(--danger-soft);color:var(--danger)}
+
+/* Filtros rápidos */
+.quick-filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.qf{border:1px solid var(--line-strong);background:#fff;color:var(--muted);border-radius:999px;padding:5px 13px;font-size:12px;font-weight:600;min-height:32px}
+.qf:hover{border-color:var(--brand);color:var(--brand);background:#fff}
+.qf.active{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* Detalle desplegable */
+tr.clickable{cursor:pointer}
+.detail-row td{background:#f7fbfc;padding:4px 14px 14px}
+.detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:6px}
+.detail-item{background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+.detail-item span{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);font-weight:600}
+.detail-item b{font-size:13.5px;color:var(--navy)}
+.expander{display:inline-block;width:18px;color:var(--brand);font-weight:700;transition:transform .15s}
+tr.open .expander{transform:rotate(90deg)}
+
+/* Breve tira de módulo de Operaciones */
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:4px 0 18px}
+.page-head p{margin:4px 0 0;color:var(--muted)}
+.page-actions{display:flex;gap:8px;flex-wrap:wrap}
+.page-actions a.btn{font-size:13px}
+
+/* Avisos emergentes */
+.toast-stack{position:fixed;right:20px;bottom:20px;z-index:100;display:grid;gap:8px}
+.toast{background:var(--navy);color:#fff;padding:11px 15px;border-radius:9px;box-shadow:0 8px 24px rgba(14,53,83,.25);font-size:13px;max-width:320px;animation:slidein .18s ease-out}
+.toast.ok{background:var(--ok)}
+.toast.bad{background:var(--danger)}
+@keyframes slidein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- Menú móvil ---------- */
+.sidebar-toggle{display:none;width:42px;height:42px;padding:0;background:#fff;color:var(--navy);border:1px solid var(--line-strong);font-size:20px;flex:0 0 42px}
+.sidebar-toggle:hover{background:var(--bg);color:var(--navy)}
+
+@media (max-width:1100px){
+  .clinical-bar .bar-right a{display:none}
+}
+@media (max-width:900px){
+  .sidebar-toggle{display:inline-flex}
+  .layout{display:block}
+  nav.sidebar{position:fixed;top:0;left:-270px;height:100vh;width:260px;flex-basis:260px;z-index:60;transition:left .2s ease;box-shadow:none;padding-top:20px}
+  nav.sidebar.open{left:0;box-shadow:0 0 30px rgba(0,0,0,.25)}
+  nav.sidebar.open ~ main::before{content:"";position:fixed;inset:0;background:rgba(14,53,83,.35);z-index:50}
+  main{padding:18px 16px 48px}
+  .top{padding:0 14px;height:62px}
+  .brand small{display:none}
+  .top-user .who{max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .top-user .who .sesion{display:none}
+  .guide-cards{grid-template-columns:1fr}
+  .clinical-bar{padding:7px 14px}
+}
+@media (max-width:640px){
+  .system-strip{font-size:8.5px;letter-spacing:.8px;line-height:1.35}
+  .top{gap:8px;padding:0 10px}
+  .brand{font-size:0;gap:0;min-width:0}
+  .brand-icon{width:36px;height:36px;flex-basis:36px}
+  .top-user{gap:8px}
+  .top-user .avatar{display:none}
+  .who{max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+  .who .role{display:none}
+  .logout{padding:6px 9px;font-size:12px}
+  .clinical-bar{font-size:11px}
+  .clinical-bar .bar-right span[data-clock]{display:none}
+  .page-head h1{font-size:21px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .grid .num{font-size:24px}
+  .form-grid{grid-template-columns:minmax(0,1fr)}
+  .filter-bar .f{min-width:100%}
+  table{min-width:620px}
+  .table-wrap{max-height:none}
+  input[type=search]{max-width:100%}
+  .panel-tools input[type=search]{width:100%}
+  .module-guide{padding:13px;gap:10px}
+}
+
+
+/* ---------- Iconos SVG ---------- */
+.icon{width:18px;height:18px;display:block;flex:0 0 auto}
+.icon-solid{width:20px;height:20px;display:block;fill:currentColor}
+nav.sidebar a .ico .icon{width:16px;height:16px}
+.guide-symbol .icon,.guide-icon .icon{width:20px;height:20px}
+.brand-icon .icon-solid{width:20px;height:20px;fill:#fff}
+.sidebar-toggle .icon{width:22px;height:22px}
+
+/* ---------- Impresión ---------- */
+@media print{
+  .system-strip,.top,nav.sidebar,.clinical-bar,.page-actions,.filter-bar,.toast-stack,.sidebar-toggle,.quick-filters,.bulk-bar,form{display:none!important}
+  body{background:#fff}
+  main{padding:0;max-width:none}
+  main > section,.panel,.card{border:0;box-shadow:none;padding:0}
+  .table-wrap{max-height:none;border:0;overflow:visible}
+  thead th{position:static}
+  .detail-row{display:table-row!important}
+  .detail-row td{padding:4px 0 10px}
+}
+
+/* ---------- Movimiento reducido ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* Portada: logotipo y accesos rápidos */
+.home-hero{display:flex;align-items:center;gap:22px;padding:22px 24px;margin:0 0 18px}
+.home-logo{width:120px;height:120px;object-fit:contain;flex:0 0 120px;border-radius:12px}
+.home-text{min-width:0}
+.home-text h2{font-size:24px;margin:0 0 4px}
+.home-text p{margin:0 0 14px;font-size:13.5px}
+.home-actions{display:flex;flex-wrap:wrap;gap:10px}
+.home-actions .btn{padding:9px 16px;font-size:13.5px}
+@media (max-width:640px){.home-hero{flex-direction:column;text-align:center}.home-actions{justify-content:center}.home-logo{width:96px;height:96px;flex-basis:96px}}
+
+/* Casillas (checkbox) siempre al lado de su texto/campo, nunca debajo */
+.date-row{display:flex;align-items:center;gap:10px}
+.date-row input[type=date],.date-row input[type=month]{flex:1;min-width:0}
+.date-row .check-inline{flex:0 0 auto;white-space:nowrap}
+.filter-bar .f input[type=checkbox],.date-row input[type=checkbox]{margin:0 6px 0 0}
+.form-grid label.chk{margin-top:6px}
+.filter-bar .f input:disabled,.filter-bar .f select:disabled{opacity:.6;cursor:not-allowed}
